@@ -1,0 +1,12 @@
+# build output
+/bin/
+/build/
+# generated from data/ and art/ by tools/embed.py
+/plugin/WaveIndexData.cpp
+/plugin/Resources.cpp
+# never commit the sample library or audio
+*.nki
+*.wav
+*.json.gz
+art/layout.json
+__pycache__/

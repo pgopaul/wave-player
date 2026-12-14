@@ -1,0 +1,47 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install MinGW-w64
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends g++-mingw-w64-x86-64-posix mingw-w64-x86-64-dev binutils-mingw-w64-x86-64
+
+      - name: Build Windows plugins
+        run: make windows -j2
+
+      - name: Package
+        run: |
+          mkdir -p dist
+          cp bin/WavePlayer-vst.dll dist/WavePlayer.dll
+          cp -r bin/WavePlayer.vst3 dist/
+          cp bin/WavePlayer.clap dist/
+          cp INSTALL.txt dist/
+          cd dist && zip -r ../WavePlayer-windows-x64.zip .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WavePlayer-windows-x64
+          path: dist/
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: WavePlayer-windows-x64.zip

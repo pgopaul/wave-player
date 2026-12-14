@@ -1,0 +1,33 @@
+WAVE PLAYER - instrument plugin for the Nord Wave Kontakt library
+=======================================================================
+
+INSTALL (pick one)
+  A) VST2: put WavePlayer.dll in a folder of your choice (e.g. next to the library). In FL Studio:
+     Options > Manage plugins > Plugin search paths > add that folder,
+     click "Find installed plugins", then find "Wave Player" in the list and tick its star
+     so it shows in the plugin picker.
+  B) VST3 - FL Studio only scans VST3 plugins in the system folder (it ignores custom
+     search paths for VST3). Copy the whole "WavePlayer.vst3" folder to
+       C:\Program Files\Common Files\VST3
+     (Windows will ask for admin permission), then "Find installed plugins".
+  Use one or the other, not both, to avoid two entries.
+
+The plugin reads the sounds straight from the .nki files - no extraction, nothing extra on disk.
+It finds the library automatically. If you ever move the library, click LIBRARY... and pick
+any .nki file inside it (e.g. Bank-01\001-NordWave.nki). That choice is remembered.
+
+PLAYING
+  - Program < >  : step through all 990 programs
+  - BANK 1-8     : switch bank, keeps the program number
+  - BROWSE (or click the display): list of all programs in a bank, click one to load it
+  - Mouse wheel over the display: next / previous program
+  - MIDI program change (+ CC0 bank select 0-7) also works
+  - Click the mini keyboard to audition; it lights up the keys you play
+
+KNOBS
+  - Amp envelope, Freq and Vel Sens are relative: the centre (12 o'clock, big tick)
+    is exactly how the program was made. Turn left/right to change it.
+  - Drag up/down to turn, hold Shift for fine control, double-click to reset,
+    mouse wheel works too. The display shows the real value while you turn.
+  - Mod wheel = vibrato, sustain pedal supported, pitch bend uses each program's range.
+  - The window can be resized by dragging its corner.
